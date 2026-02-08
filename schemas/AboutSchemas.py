@@ -3,12 +3,13 @@ from pydantic import BaseModel
 from typing import Optional, List
 
 # --- Reading Books ---
+# --- Reading Books ---
 class ReadingBooksBase(BaseModel):
     title: str
     author: str
-    quote: Optional[str]
-    freelink: Optional[str]
-    images: Optional[List[str]]
+    quote: Optional[str] = None
+    freelink: Optional[str] = None
+    images: Optional[List[str]] = []
 
 class ReadingBooks(ReadingBooksBase):
     id: int
@@ -19,9 +20,9 @@ class ReadingBooks(ReadingBooksBase):
 class BingeWatchingBase(BaseModel):
     title: str
     studios: str
-    quote: Optional[str]
-    freelink: Optional[str]
-    images: Optional[List[str]]
+    quote: Optional[str] = None
+    freelink: Optional[str] = None
+    images: Optional[List[str]] = []
 
 class BingeWatching(BingeWatchingBase):
     id: int
@@ -31,10 +32,19 @@ class BingeWatching(BingeWatchingBase):
 # --- Traveling ---
 class TravelingBase(BaseModel):
     destination: str
-    experience: Optional[str]
-    images: Optional[List[str]]
+    experience: Optional[str] = None
+    images: Optional[List[str]] = []
 
 class Traveling(TravelingBase):
+    id: int
+    class Config:
+        from_attributes = True
+
+# --- Basketball ---
+class BasketballBase(BaseModel):
+    images: Optional[List[str]] = []
+
+class Basketball(BasketballBase):
     id: int
     class Config:
         from_attributes = True
