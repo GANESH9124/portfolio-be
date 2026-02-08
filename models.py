@@ -54,3 +54,9 @@ class Travel(Base):
     destination = Column(String, index=True)
     experience = Column(String, nullable=True)
     images = Column(ARRAY(String), nullable=True) # Changed from image_url
+
+class Basketball(Base):
+    __tablename__ = "basketball"
+
+    id = Column(Integer, primary_key=True, index=True)
+    images = Column(ARRAY(String), nullable=True)
